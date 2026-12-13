@@ -243,17 +243,29 @@ h2.serif { font-size: var(--text-h2); line-height: var(--leading-tight); }
 
 
 /* --- SECTION: Maybe this sounds familiar (post-it notes) ---------------- */
-.familiar { gap: 36px; }
+/* Fill the wide measure. Auto margins on a flex item would otherwise
+   shrink this section to the notes' content, which wraps three notes as 2 + 1. */
+.familiar {
+  gap: 36px;
+  box-sizing: border-box;
+  width: min(100%, calc(var(--width-wide) + 2 * var(--gutter)));
+  max-width: min(100%, calc(var(--width-wide) + 2 * var(--gutter)));
+}
 .section-intro { max-width: var(--width-col); gap: 16px; }
 
-/* Post-it grid: add as many <li class="postit"> as you like, they wrap. */
+/* One column on a phone. Three across from 768px, where each note still
+   has room for its quote. A fourth note wraps onto the next row. */
 .postits {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 40px 28px; align-items: start;
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px 28px; align-items: start;
   margin: 0; padding: 14px 0 0;
   list-style: none;
 }
+@media (min-width: 768px) {
+  .postits { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 .postit {
   position: relative;
+  min-width: 0;
   padding: 30px 24px 26px;
   background: var(--color-white);
   box-shadow: var(--shadow-paper);
