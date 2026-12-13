@@ -240,6 +240,11 @@ h2.serif { font-size: var(--text-h2); line-height: var(--leading-tight); }
 .scribble { display: inline-flex; align-items: center; gap: 4px; }
 .scribble__text { font-size: var(--text-hand-sm); }
 .scribble .only-narrow { margin-left: 28px; }
+/* Authored arrow size. Flex layout can stretch an SVG past its width/height
+   attributes and turn this curve into a thin wave with a tiny head. */
+.scribble > svg { flex: none; }
+.scribble > .only-wide { width: 44px; height: 24px; }
+.scribble > .only-narrow { width: 30px; height: 36px; }
 
 
 /* --- SECTION: Maybe this sounds familiar (post-it notes) ---------------- */
@@ -369,6 +374,9 @@ h2.serif { font-size: var(--text-h2); line-height: var(--leading-tight); }
 }
 .about__caption { display: flex; flex: 1 1 140px; align-items: flex-end; gap: 6px; padding-bottom: 24px; font-size: var(--text-hand); }
 .about__caption .only-narrow { margin-left: 40px; }
+.about__caption > svg { flex: none; }
+.about__caption > .only-wide { width: 40px; height: 28px; }
+.about__caption > .only-narrow { width: 30px; height: 36px; }
 
 
 /* --- SECTION: The practical part (prices) ------------------------------- */
