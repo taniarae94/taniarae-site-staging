@@ -291,7 +291,8 @@ h2.serif { font-size: var(--text-h2); line-height: var(--leading-tight); }
 .postit:nth-child(3n)::before { background: var(--color-tape-blue); }
 
 .aside-row { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 16px 40px; }
-.aside-row > p:first-child { max-width: 34rem; }
+/* Use the wide row. 34rem wrapped this sentence onto two lines on desktop. */
+.aside-row > p { max-width: 100%; }
 
 
 /* --- SECTION: This works best if you're ready (yellow band) ------------- */
@@ -462,7 +463,15 @@ textarea.input { min-height: 108px; line-height: 1.6; resize: vertical; }
 
 
 /* --- SECTION: P.S. questions (FAQ) -------------------------------------- */
-.faq { gap: 18px; }
+/* Same width open or closed. Auto margins on a flex item would otherwise
+   shrink the column to the collapsed questions, then grow it when one opens. */
+.faq {
+  gap: 18px;
+  box-sizing: border-box;
+  width: min(100%, calc(var(--width-col) + 2 * var(--gutter)));
+  max-width: min(100%, calc(var(--width-col) + 2 * var(--gutter)));
+}
+.faq details { width: 100%; }
 .faq__title { display: flex; align-items: baseline; gap: 12px; font-weight: 400; }
 .faq__title .hand { font-size: var(--text-hand-lg); }
 .faq__title .serif { font-size: var(--text-h2-small); line-height: 1.1; }
