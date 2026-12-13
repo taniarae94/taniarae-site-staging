@@ -275,8 +275,6 @@ h2.serif { font-size: var(--text-h2); line-height: var(--leading-tight); }
 
 .aside-row { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 16px 40px; }
 .aside-row > p:first-child { max-width: 34rem; }
-.aside-note { display: flex; align-items: flex-start; gap: 6px; font-size: var(--text-hand); transform: rotate(-2deg); }
-@media (max-width: 640px) { .aside-row { flex-direction: column-reverse; } }
 
 
 /* --- SECTION: This works best if you're ready (yellow band) ------------- */
