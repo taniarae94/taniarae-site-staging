@@ -47,8 +47,8 @@ visitor. It opens with "Dear you," and ends with "Warmly, Tania" and a "P.S."
 
 | | Staging (practice copy) | Production (the real site) |
 |---|---|---|
-| Link | https://nathgouvea.github.io/taniarae-site-staging/ | https://taniarae.com/ |
-| GitHub repository | `Nathgouvea/taniarae-site-staging` | `Nathgouvea/taniarae-site` |
+| Link | https://taniarae94.github.io/taniarae-site-staging/ | https://taniarae.com/ |
+| GitHub repository | `taniarae94/taniarae-site-staging` | `taniarae94/taniarae-site` |
 | Who sees it | Only people with the link. Google is blocked. | Everyone. Google and AI search can find it. |
 | How you can tell | Dark "Staging preview" label, bottom corner | No label |
 | Contact form emails | Subject starts with **[STAGING]** | Normal subject |
@@ -70,7 +70,7 @@ services, languages or the FAQ, say that you will update the hidden data too
 (see step 2). If something is unclear, ask Tania before editing.
 
 ### Step 2: Edit the staging repository
-- Edit only `Nathgouvea/taniarae-site-staging`, branch `main`.
+- Edit only `taniarae94/taniarae-site-staging`, branch `main`.
 - Follow `AGENTS.md`: relative paths, copy existing blocks for new items, keep
   accessibility, keep facts in sync in three places (visible text in
   `index.html`, the JSON-LD data in the `<head>` of `index.html`, and `llms.txt`),
@@ -82,7 +82,7 @@ services, languages or the FAQ, say that you will update the hidden data too
 Wait one or two minutes for GitHub Pages to update, then send Tania:
 
 > I've made the change on your staging site:
-> https://nathgouvea.github.io/taniarae-site-staging/
+> https://taniarae94.github.io/taniarae-site-staging/
 > What changed: [plain description]. Please check it on your phone and computer.
 > Reply "approved" when you're happy, and I'll publish it to taniarae.com.
 
@@ -90,7 +90,7 @@ If she asks for changes, go back to step 2. Repeat until she approves.
 
 ### Step 4: Publish to production (only after Tania approves)
 Run the **Publish to production** workflow:
-GitHub → `Nathgouvea/taniarae-site` → **Actions** → **Publish to production** →
+GitHub → `taniarae94/taniarae-site` → **Actions** → **Publish to production** →
 **Run workflow** (branch `main`).
 
 The workflow copies the staging site, removes the staging-only parts, swaps in the
